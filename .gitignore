@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Modelos treinados
+*.pkl
+*.joblib
+
+# JavaScript
+node_modules/
+npm-debug.log*
+yarn-error.log*
+*.min.js.map
+
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Logs, editores e sistema
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

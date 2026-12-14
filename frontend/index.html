@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Predição de Severidade de Acidentes - PE</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Predição de Severidade de Acidentes de Trânsito (PE)</h1>
+        <p>
+          Informe os dados da ocorrência para prever se há risco de ferimentos.
+        </p>
+        <div class="quick-actions">
+          <button
+            type="button"
+            id="btn-exemplo-ferimentos"
+            class="btn-secondary"
+          >
+            Preencher exemplo: Com ferimentos
+          </button>
+          <button
+            type="button"
+            id="btn-exemplo-sem-ferimentos"
+            class="btn-secondary"
+          >
+            Preencher exemplo: Sem ferimentos
+          </button>
+        </div>
+      </header>
+
+      <form id="acidente-form">
+        <fieldset>
+          <legend>Perfil do Envolvido</legend>
+          <div class="grid">
+            <label>
+              Idade
+              <input
+                type="number"
+                name="idade"
+                min="1"
+                max="110"
+                step="1"
+                value="32"
+                required
+              />
+            </label>
+
+            <label>
+              Sexo
+              <select name="sexo" required>
+                <option value="M">Masculino</option>
+                <option value="F">Feminino</option>
+                <option value="NAO INFORMADO">Não informado</option>
+              </select>
+            </label>
+
+            <label>
+              Condutor
+              <select name="condutor" required>
+                <option value="S">Sim</option>
+                <option value="N">Não</option>
+              </select>
+            </label>
+
+            <label>
+              Passageiro
+              <select name="passageiro" required>
+                <option value="N">Não</option>
+                <option value="S">Sim</option>
+                <option value="NAO INFORMADO">Não informado</option>
+              </select>
+            </label>
+
+            <label>
+              Pedestre
+              <select name="pedestre" required>
+                <option value="N">Não</option>
+                <option value="S">Sim</option>
+                <option value="NAO INFORMADO">Não informado</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Condições da Ocorrência</legend>
+          <div class="grid">
+            <label>
+              Espécie de Veículo
+              <select name="especie_veiculo" required>
+                <option value="AUTOMOVEL">Automóvel</option>
+                <option value="MOTOCICLETA">Motocicleta</option>
+                <option value="MOTONETA">Motoneta</option>
+                <option value="BICICLETA">Bicicleta</option>
+                <option value="CAMINHONETE">Caminhonete</option>
+                <option value="CAMINHAO">Caminhão</option>
+                <option value="ONIBUS">Ônibus</option>
+                <option value="OUTROS">Outros</option>
+              </select>
+            </label>
+
+            <label>
+              Uso de Cinto de Segurança
+              <select name="cinto_seguranca" required>
+                <option value="SIM">Sim</option>
+                <option value="NÃO">Não</option>
+              </select>
+            </label>
+
+            <label>
+              Suspeita de Embriaguez
+              <select name="embreagues" required>
+                <option value="NÃO">Não</option>
+                <option value="SIM">Sim</option>
+                <option value="NÃO INFORMADO">Não informado</option>
+              </select>
+            </label>
+
+            <label>
+              Período do Dia
+              <select name="periodo_dia" required>
+                <option value="MANHA">Manhã</option>
+                <option value="TARDE">Tarde</option>
+                <option value="NOITE">Noite</option>
+                <option value="MADRUGADA">Madrugada</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="btn-submit" class="btn-primary">
+          Prever Severidade
+        </button>
+      </form>
+
+      <section
+        id="resultado"
+        class="resultado oculto"
+        aria-live="polite"
+      ></section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
