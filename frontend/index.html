@@ -3,37 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Predição de Severidade de Acidentes - PE</title>
+    <title>Severidade de Acidentes de Trânsito - PE</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="container">
-      <header>
-        <h1>Predição de Severidade de Acidentes de Trânsito (PE)</h1>
-        <p>
-          Informe os dados da ocorrência para prever se há risco de ferimentos.
+      <header class="hero">
+        <span class="badge-topo"
+          >Simulador de Severidade · Trânsito PE 2020</span
+        >
+        <h1>Avaliação de Risco de Ferimentos em Acidentes</h1>
+        <p class="subtitulo">
+          Informe o perfil do envolvido e as condições da ocorrência para prever
+          a
+          <strong>severidade provável</strong> (<strong>Com ferimentos</strong>
+          ou <strong>Sem ferimentos</strong>) com base no modelo SVM.
         </p>
+
         <div class="quick-actions">
           <button
             type="button"
             id="btn-exemplo-ferimentos"
-            class="btn-secondary"
+            class="btn-chip btn-chip-alerta"
           >
-            Preencher exemplo: Com ferimentos
+            ⚠️ Cenário: Com ferimentos (Moto à noite)
           </button>
           <button
             type="button"
             id="btn-exemplo-sem-ferimentos"
-            class="btn-secondary"
+            class="btn-chip btn-chip-seguro"
           >
-            Preencher exemplo: Sem ferimentos
+            ✅ Cenário: Sem ferimentos (Carro c/ cinto)
           </button>
         </div>
       </header>
 
       <form id="acidente-form">
         <fieldset>
-          <legend>Perfil do Envolvido</legend>
+          <legend>1. Perfil do Envolvido</legend>
           <div class="grid">
             <label>
               Idade
@@ -58,35 +65,18 @@
             </label>
 
             <label>
-              Condutor
-              <select name="condutor" required>
-                <option value="S">Sim</option>
-                <option value="N">Não</option>
-              </select>
-            </label>
-
-            <label>
-              Passageiro
-              <select name="passageiro" required>
-                <option value="N">Não</option>
-                <option value="S">Sim</option>
-                <option value="NAO INFORMADO">Não informado</option>
-              </select>
-            </label>
-
-            <label>
-              Pedestre
-              <select name="pedestre" required>
-                <option value="N">Não</option>
-                <option value="S">Sim</option>
-                <option value="NAO INFORMADO">Não informado</option>
+              Papel na Ocorrência
+              <select name="papel_envolvido" required>
+                <option value="condutor">Condutor</option>
+                <option value="passageiro">Passageiro</option>
+                <option value="pedestre">Pedestre</option>
               </select>
             </label>
           </div>
         </fieldset>
 
         <fieldset>
-          <legend>Condições da Ocorrência</legend>
+          <legend>2. Fatores de Risco e Condições</legend>
           <div class="grid">
             <label>
               Espécie de Veículo
@@ -129,10 +119,14 @@
               </select>
             </label>
           </div>
+          <p id="aviso-pedestre" class="aviso-campo oculto">
+            Para pedestres, veículo e cinto de segurança são preenchidos
+            automaticamente conforme o padrão da base histórica.
+          </p>
         </fieldset>
 
         <button type="submit" id="btn-submit" class="btn-primary">
-          Prever Severidade
+          Avaliar Severidade da Ocorrência
         </button>
       </form>
 
