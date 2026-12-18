@@ -7,6 +7,49 @@ MVP desenvolvido para a pós-graduação em Engenharia de Software (**Pós PUC-R
 A aplicação prevê a **severidade provável de uma ocorrência de trânsito em Pernambuco** — classificando se o envolvido tende a sair **Com ferimentos (`1`)** ou **Sem ferimentos (`0`)** — a partir do perfil do envolvido e das condições do acidente.
 
 ---
+### 1. Criar o ambiente virtual e instalar as dependências
+
+```bash
+python -m venv env
+```
+
+Ative o ambiente:
+
+```bash
+# Windows
+env\Scripts\activate
+
+# Linux/macOS
+source env/bin/activate
+```
+
+Depois, instale as dependências:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Clonar o repositório e acessar o back-end
+
+```bash
+cd acidentes-pe-ml/backend
+```
+
+### 3. Rodar os testes
+
+```bash
+pytest -v
+```
+
+### 4. Iniciar a API
+
+```bash
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+A documentação interativa fica em http://127.0.0.1:8000/docs.
+
+---
 
 ## Arquitetura do Projeto
 
